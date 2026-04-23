@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Fanzy Game Mode | Premium Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="splash-screen">
+        <div class="splash-logo">🌊 Fanzy</div>
+        <p class="splash-text">Loading Ocean Engine...</p>
+        <div class="loading-bar"><div class="loading-fill"></div></div>
+    </div>
+
+    <div class="ocean-bg">
+        <div class="bubbles" id="bubbles-container"></div>
+    </div>
+
+    <div id="particle-container"></div>
+
+    <section id="lobby-screen" class="screen">
+        <div class="header-nav">
+            <button class="icon-btn" onclick="openSettings()">⚙️</button>
+        </div>
+        <div class="glass-panel main-menu">
+            <h1 class="glow-text">Fanzy Games</h1>
+            <p class="subtitle">Premium Ocean Edition</p>
+            
+            <div class="game-selection">
+                <div class="game-card" onclick="startGame('puzzle')">
+                    <div class="card-icon floating">🧩</div>
+                    <h3>Puzzle Logic</h3>
+                    <p>Geser & susun matriks angka.</p>
+                </div>
+                <div class="game-card" onclick="startGame('runner')">
+                    <div class="card-icon floating" style="animation-delay: 0.2s;">🏃‍♂️</div>
+                    <h3>Neon Runner</h3>
+                    <p>Lari dari rintangan abyss.</p>
+                </div>
+                <div class="game-card" onclick="startGame('memory')">
+                    <div class="card-icon floating" style="animation-delay: 0.4s;">🎴</div>
+                    <h3>Deep Memory</h3>
+                    <p>Cocokkan biota laut.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="settings-modal" class="modal-overlay">
+        <div class="glass-panel modal-content">
+            <h2 class="glow-text">Pengaturan</h2>
+            <div class="setting-item">
+                <span>Sound Effects</span>
+                <label class="switch"><input type="checkbox" id="toggle-sound" checked onchange="toggleSetting('sound')"><span class="slider"></span></label>
+            </div>
+            <div class="setting-item">
+                <span>Haptic (Getaran)</span>
+                <label class="switch"><input type="checkbox" id="toggle-vibe" checked onchange="toggleSetting('vibrate')"><span class="slider"></span></label>
+            </div>
+            <button class="btn-glow" onclick="closeSettings()">Tutup</button>
+        </div>
+    </div>
+
+    <section id="puzzle-screen" class="screen">
+        <div class="game-header">
+            <button class="icon-btn back-btn" onclick="backToLobby()">🔙</button>
+            <h2 class="glow-text">Puzzle Logic</h2>
+        </div>
+        <div class="glass-panel game-container">
+            <div class="hud">
+                <div class="stat">Langkah: <span id="puzzle-moves" class="digital-text">0</span></div>
+                <div class="stat">Waktu: <span id="puzzle-time" class="digital-text">00:00</span></div>
+            </div>
+            <div class="controls">
+                <select id="puzzle-size" onchange="initPuzzle()">
+                    <option value="3">3x3</option>
+                    <option value="4" selected>4x4</option>
+                    <option value="5">5x5</option>
+                </select>
+                <button class="btn-glow small" onclick="initPuzzle()">Acak Ulang</button>
+            </div>
+            <div id="puzzle-board" class="puzzle-grid"></div>
+        </div>
+    </section>
+
+    <section id="runner-screen" class="screen">
+        <div class="game-header">
+            <button class="icon-btn back-btn" onclick="backToLobby()">🔙</button>
+            <h2 class="glow-text">Neon Runner</h2>
+        </div>
+        <div class="glass-panel game-container runner-container">
+            <div class="hud">
+                <div class="stat">Skor: <span id="runner-score" class="digital-text">0</span></div>
+                <div class="stat highlight">Best: <span id="runner-highscore" class="digital-text">0</span></div>
+            </div>
+            <canvas id="runner-canvas" width="800" height="300"></canvas>
+            <div class="mobile-controls">
+                <button class="btn-control" id="btn-duck" ontouchstart="handleTouch(true)" ontouchend="handleTouch(false)">⬇️ Merunduk</button>
+                <button class="btn-control primary" onclick="handleJump()">⬆️ Lompat</button>
+            </div>
+            <div id="runner-overlay" class="overlay">
+                <h3 id="runner-msg">Siap Meluncur?</h3>
+                <button class="btn-glow" id="btn-runner-start" onclick="startRunner()">Mulai</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="memory-screen" class="screen">
+        <div class="game-header">
+            <button class="icon-btn back-btn" onclick="backToLobby()">🔙</button>
+            <h2 class="glow-text">Deep Memory</h2>
+        </div>
+        <div class="glass-panel game-container">
+            <div class="hud">
+                <div class="stat">Matches: <span id="memory-matches" class="digital-text">0/18</span></div>
+                <div class="stat">Combo: <span id="memory-combo" class="digital-text neon-text">0x</span></div>
+            </div>
+            <div id="memory-board" class="memory-grid"></div>
+        </div>
+    </section>
+
+    <div id="victory-modal" class="modal-overlay">
+        <div class="glass-panel modal-content victory-content">
+            <h1 class="glow-text">EXCELLENT!</h1>
+            <p id="victory-stats">Kamu luar biasa.</p>
+            <button class="btn-glow" onclick="closeModal()">Lanjutkan</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
